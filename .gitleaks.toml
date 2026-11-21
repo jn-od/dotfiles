@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Verified TypeScript parser expression in imported chart-check bundles; not a credential"
+condition = "AND"
+paths = ['''(^|/)chart_check\.mjs$''']
+regexTarget = "match"
+regexes = ['''y\.token,F=y\.parent\.kind;''']

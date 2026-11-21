@@ -1,0 +1,266 @@
+# Add MCP-specific setup/auth commands and context here; the workflow is generic.
+version: 1
+client:
+  name: pi
+  config_file: ~/.pi/agent/mcp.json
+  config_root_env: PI_CODING_AGENT_DIR
+  servers_key: mcpServers
+  inspect_command: [pi, mcp, list, --json]
+contexts:
+  runlayer:
+    origin: https://opendoor.runlayer.com
+    source: Server URLs imported from the current Codex configuration on 2026-11-12; recheck live configuration before changing an installed entry.
+    notes:
+      - 'Prerequisite: installed Pi CLI and user access to the selected Runlayer integration.'
+      - The install command only registers an HTTP MCP with Pi. Connect with pi mcp list --json; sign in separately with pi mcp login.
+      - Each proxy has its own OAuth resource/scope. Shared hosting does not prove that authorization for another entry is sufficient.
+      - Pi opens a browser during login. On Remote-SSH, forward the authorization URL to the local browser; use the same login command and a PTY for pasted redirect input. Pi MCP login does not support --no-browser.
+      - Poll for automatic login completion after opening a local tab. Request the redirect URL only if the process remains pending and manual input is necessary.
+      - Use metadata or a fresh random empty-result search for verification; do not fetch unrelated messages or documents.
+      - A successful login command saves OAuth credentials. A successful read-only probe verifies end-to-end access. This catalog does not store authentication status.
+      - Within a user-authorized MCP task, necessary routine login/re-authentication for requested, already-configured servers follows the manager's default permission without redundant conversational approval; required provider/browser consent and explicit task restrictions still apply.
+mcps:
+  hosted-projects:
+    aliases: [simplersell, opendoor-hosted-projects]
+    context:
+      purpose: Internal static-site reports on projects.simplersell.com staging.
+      provider: Opendoor central MCP service (direct hosted-projects tool group, not Runlayer).
+      source: Verified local monorepo js/packages/hosted-projects/README.md, docs/codex-mcp-setup.md, and go/services/mcp/internal/tools/hosted-projects/README.md.
+      notes:
+        - User authorized this connector registration and necessary client dependencies for the AutoVal2 report task; no hosting-platform deployment or product-code edits.
+        - MCP service OAuth and the Hosted Projects Cloudflare Access/Okta tool-level authorization are separate. A first read may return a provider authorization URL; complete provider consent, then repeat the read.
+        - Hosted Projects tools target projects.simplersell.com. Never promote to projects.opendoor.com without separately authorized human review.
+        - Larger projects should use the sanctioned od-project CLI. Its cloudflared Access login is independent of Pi/Codex OAuth and the server-side tool token; never copy credentials between stores or mint PATs/TATs for setup.
+        - CLI source is ~/src/code/js/packages/hosted-projects/cli/od-project.sh; cloudflared can be installed using brew install cloudflared. Restrict all probes and client commands to projects.simplersell.com.
+        - od-project create has no access-control flag; do not assume a new personal project is private. The uploading caller must enforce the requested private audience atomically with creation.
+    transport: streamable-http
+    configuration:
+      url: https://mcp.apps.opendoor.com/api/mcp/hosted-projects
+    install:
+      commands:
+        - [pi, mcp, add, hosted-projects, --url, 'https://mcp.apps.opendoor.com/api/mcp/hosted-projects']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, hosted-projects, --timeout, '300']
+    verify:
+      tool: mcp__hosted_projects__hosted_projects_list
+      arguments: {}
+  snowflake-mcp-od:
+    context:
+      provider: runlayer
+      purpose: Snowflake SQL and semantic analytics.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/1ebaa47a-c036-4960-9bd6-e3eb54b7ea6c/mcp
+    install:
+      commands:
+        - [pi, mcp, add, snowflake-mcp-od, --url, 'https://opendoor.runlayer.com/api/v1/proxy/1ebaa47a-c036-4960-9bd6-e3eb54b7ea6c/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, snowflake-mcp-od, --timeout, '300']
+    verify:
+      tool: mcp__snowflake_mcp_od__run_sql_query
+      arguments:
+        sql: SELECT CURRENT_USER() AS AUTHENTICATED_USER
+  linear:
+    context:
+      provider: runlayer
+      purpose: Linear issues, projects, and workspace users.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/47f4f050-161d-443d-b1c8-8e7fb11a00c2/mcp
+    install:
+      commands:
+        - [pi, mcp, add, linear, --url, 'https://opendoor.runlayer.com/api/v1/proxy/47f4f050-161d-443d-b1c8-8e7fb11a00c2/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, linear, --timeout, '300']
+    verify:
+      tool: mcp__linear__get_user
+      arguments:
+        query: me
+  slack:
+    aliases: [slack-od]
+    client:
+      name: codex
+      config_file: ~/.codex/config.toml
+      config_root_env: CODEX_HOME
+      servers_key: mcp_servers
+      inspect_command: [codex, mcp, get, slack, --json]
+    context:
+      provider: runlayer
+      purpose: Slack workspace, channels, and messages.
+      source: Explicit user-requested Slack endpoint and Codex add/login commands; supersedes the imported slack-od endpoint.
+      notes:
+        - 'Prerequisite: installed Codex CLI and access to this Runlayer Slack integration. This entry overrides the default Pi client.'
+        - Install as slack with the exact Codex command below. Authenticate with codex mcp login slack inside the isolated mcp-manager subagent, never the parent or a Pi substitute.
+        - Use scripts/login.py start slack --client codex to preserve detached login ownership; poll the existing handle before any retry.
+        - 'Pi compatibility: the separately configured Pi alias slack-od must use this same URL when endpoint replacement is authorized. Retain its name so existing mcp__slack_od callers remain valid after /reload.'
+        - Codex and Pi have independent credential stores. Codex login does not authenticate Pi. For an authorized task needing the already-configured Pi companion, routine Pi login/re-authentication has default permission without redundant conversational approval; report and verify each client independently.
+        - Use pi mcp login slack-od --timeout 300 for that Pi companion inside this same subagent, not the parent. Preserve codex mcp login slack for Codex; process logins sequentially and reuse each pending owner. This does not authorize endpoint/config/scope changes, credential deletion, unrelated servers, or Slack writes.
+        - Verify Codex with slack_read_user_profile using response_format concise and no user_id (current authenticated user). Inspect the live schema first; this endpoint exposes Slack-prefixed tool names, not the old get_team_info/get_users_identity tools.
+        - Use Codex app-server protocol with an ephemeral thread and mcpServer/tool/call for a direct read-only probe when no Codex tool caller is exposed. Do not start a model turn or another agent. Never use a Pi probe as evidence for Codex authentication.
+        - Never send a Slack test message. A previous timed-out send may already have delivered.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/5ab76c8d-596c-4b52-8f37-01d5965ac942/mcp
+    install:
+      commands:
+        - [codex, mcp, add, slack, --url, 'https://opendoor.runlayer.com/api/v1/proxy/5ab76c8d-596c-4b52-8f37-01d5965ac942/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, slack]
+    verify:
+      tool: slack_read_user_profile
+      arguments:
+        response_format: concise
+  glean-remote:
+    context:
+      provider: runlayer
+      purpose: Internal company knowledge discovery and retrieval.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/cc485b1f-a709-410b-bd4b-4af56e6a6744/mcp
+    install:
+      commands:
+        - [pi, mcp, add, glean-remote, --url, 'https://opendoor.runlayer.com/api/v1/proxy/cc485b1f-a709-410b-bd4b-4af56e6a6744/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, glean-remote, --timeout, '300']
+    verify:
+      tool: mcp__glean_remote__memory_schema
+      arguments:
+        _user_goal: '{user_goal}'
+  google-sheets:
+    context:
+      provider: runlayer
+      purpose: Google Sheets spreadsheets.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/29542018-75fc-4a58-87fc-95920a97fe19/mcp
+    install:
+      commands:
+        - [pi, mcp, add, google-sheets, --url, 'https://opendoor.runlayer.com/api/v1/proxy/29542018-75fc-4a58-87fc-95920a97fe19/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, google-sheets, --timeout, '300']
+    verify:
+      tool: mcp__google_sheets__search
+      arguments:
+        query: '{probe_nonce}'
+        max_results: 1
+  google-docs:
+    context:
+      provider: runlayer
+      purpose: Google Docs documents.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/7527dfa9-dd77-42d2-835e-7df895d94201/mcp
+    install:
+      commands:
+        - [pi, mcp, add, google-docs, --url, 'https://opendoor.runlayer.com/api/v1/proxy/7527dfa9-dd77-42d2-835e-7df895d94201/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, google-docs, --timeout, '300']
+    verify:
+      tool: mcp__google_docs__search
+      arguments:
+        query: '{probe_nonce}'
+        pageSize: 1
+  gmail:
+    context:
+      provider: runlayer
+      purpose: Gmail messages and labels.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/fe603c74-2990-4696-90ad-ded2c57481f0/mcp
+    install:
+      commands:
+        - [pi, mcp, add, gmail, --url, 'https://opendoor.runlayer.com/api/v1/proxy/fe603c74-2990-4696-90ad-ded2c57481f0/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, gmail, --timeout, '300']
+    verify:
+      tool: mcp__gmail__list_labels
+      arguments: {}
+  google-calendar:
+    context:
+      provider: runlayer
+      purpose: Google Calendar calendars and events.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/172fac3a-624e-4dac-b33a-5b3edf91b845/mcp
+    install:
+      commands:
+        - [pi, mcp, add, google-calendar, --url, 'https://opendoor.runlayer.com/api/v1/proxy/172fac3a-624e-4dac-b33a-5b3edf91b845/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, google-calendar, --timeout, '300']
+    verify:
+      tool: mcp__google_calendar__list_calendars
+      arguments:
+        showHidden: false
+  google-forms:
+    context:
+      provider: runlayer
+      purpose: Google Forms and form responses.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/e623384d-39bf-4f33-9d7e-543a3b303753/mcp
+    install:
+      commands:
+        - [pi, mcp, add, google-forms, --url, 'https://opendoor.runlayer.com/api/v1/proxy/e623384d-39bf-4f33-9d7e-543a3b303753/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, google-forms, --timeout, '300']
+    verify:
+      tool: mcp__google_forms__search
+      arguments:
+        query: '{probe_nonce}'
+  google-slides:
+    context:
+      provider: runlayer
+      purpose: Google Slides presentations.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/8d31244e-4b94-4fd6-8117-1cae87b21679/mcp
+    install:
+      commands:
+        - [pi, mcp, add, google-slides, --url, 'https://opendoor.runlayer.com/api/v1/proxy/8d31244e-4b94-4fd6-8117-1cae87b21679/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, google-slides, --timeout, '300']
+    verify:
+      tool: mcp__google_slides__search
+      arguments:
+        query: '{probe_nonce}'
+        pageSize: 1
+  google-drive:
+    context:
+      provider: runlayer
+      purpose: Google Drive files, folders, and metadata.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/76335da3-6dbe-4da0-8d7d-9ff9e0aac472/mcp
+    install:
+      commands:
+        - [pi, mcp, add, google-drive, --url, 'https://opendoor.runlayer.com/api/v1/proxy/76335da3-6dbe-4da0-8d7d-9ff9e0aac472/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [pi, mcp, login, google-drive, --timeout, '300']
+    verify:
+      tool: mcp__google_drive__get_metadata
+      arguments:
+        file_id: root

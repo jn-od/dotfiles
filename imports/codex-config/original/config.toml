@@ -1,0 +1,80 @@
+  # Approval policy — increasing autonomy.
+  # Note: "never" prevents prompts but does not grant additional filesystem access.
+  # approval_policy = "untrusted"  # Prompts for commands outside the trusted set.
+  approval_policy = "on-request"   # Recommended: Codex asks when escalation is needed.
+  # approval_policy = "never"      # Never prompts; blocked operations fail automatically.
+  approvals_reviewer = "auto_review" # LLM reviews eligible approval requests.
+
+  # Sandbox mode — increasing filesystem and network access.
+  # sandbox_mode = "read-only"          # Read access only.
+  sandbox_mode = "workspace-write"      # Recommended: write access within the workspace.
+plan_mode_reasoning_effort = "xhigh"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "xhigh"
+  # sandbox_mode = "danger-full-access" # Unrestricted filesystem and network access.
+
+[projects."/home/ubuntu"]
+trust_level = "trusted"
+
+[projects."/home/ubuntu/code"]
+trust_level = "trusted"
+
+[projects."/home/ubuntu/code/py/projects/mdf"]
+trust_level = "trusted"
+
+[tui]
+notifications = ["approval-requested"]
+notification_condition = "always"
+status_line = ["thread-title", "git-branch", "model-with-reasoning", "current-dir"]
+terminal_title = ["activity", "thread-title", "run-state"]
+session_picker_view = "comfortable"
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
+
+[mcp_servers.snowflake-mcp-od]
+url = "https://opendoor.runlayer.com/api/v1/proxy/1ebaa47a-c036-4960-9bd6-e3eb54b7ea6c/mcp"
+
+[mcp_servers.linear]
+url = "https://opendoor.runlayer.com/api/v1/proxy/47f4f050-161d-443d-b1c8-8e7fb11a00c2/mcp"
+
+[mcp_servers.slack-od]
+url = "https://opendoor.runlayer.com/api/v1/proxy/a0d79462-c2a0-4883-a75e-8a5d2786927d/mcp"
+
+[mcp_servers.glean-remote]
+url = "https://opendoor.runlayer.com/api/v1/proxy/cc485b1f-a709-410b-bd4b-4af56e6a6744/mcp"
+
+[mcp_servers.google-sheets]
+url = "https://opendoor.runlayer.com/api/v1/proxy/29542018-75fc-4a58-87fc-95920a97fe19/mcp"
+
+[mcp_servers.google-docs]
+url = "https://opendoor.runlayer.com/api/v1/proxy/7527dfa9-dd77-42d2-835e-7df895d94201/mcp"
+
+[mcp_servers.gmail]
+url = "https://opendoor.runlayer.com/api/v1/proxy/fe603c74-2990-4696-90ad-ded2c57481f0/mcp"
+
+[mcp_servers.google-calendar]
+url = "https://opendoor.runlayer.com/api/v1/proxy/172fac3a-624e-4dac-b33a-5b3edf91b845/mcp"
+
+[mcp_servers.google-forms]
+url = "https://opendoor.runlayer.com/api/v1/proxy/e623384d-39bf-4f33-9d7e-543a3b303753/mcp"
+
+[mcp_servers.google-slides]
+url = "https://opendoor.runlayer.com/api/v1/proxy/8d31244e-4b94-4fd6-8117-1cae87b21679/mcp"
+
+[mcp_servers.google-drive]
+url = "https://opendoor.runlayer.com/api/v1/proxy/76335da3-6dbe-4da0-8d7d-9ff9e0aac472/mcp"
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/home/ubuntu/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[hooks.state]
+
+[hooks.state."/home/ubuntu/code/.codex/config.toml:pre_tool_use:0:0"]
+trusted_hash = "sha256:5830b0a6d0fe86c3449d269644327f5ff6a74c9b5319d366087b656f58050328"

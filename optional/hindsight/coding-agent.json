@@ -1,0 +1,58 @@
+{
+  "serverMode": "self-hosted",
+  "apiUrl": "http://127.0.0.1:8888",
+  "bankId": "pi-hindsight-test",
+  "dynamicBankId": false,
+  "resolveWorktrees": false,
+  "optInOnly": true,
+  "optInPaths": [
+    "/Users/jonathan.norton@opendoor.com/.pi/agent/hindsight-test/sandbox",
+    "/Users/jonathan.norton@opendoor.com/.pi/agent/hindsight-test/projects/negative-selection"
+  ],
+  "mapPathToBank": {
+    "/Users/jonathan.norton@opendoor.com/.pi/agent/hindsight-test/sandbox": "pi-hindsight-test",
+    "/Users/jonathan.norton@opendoor.com/.pi/agent/hindsight-test/projects/negative-selection": "negative-selection"
+  },
+  "paths": {
+    "/Users/jonathan.norton@opendoor.com/.pi/agent/hindsight-test/projects/negative-selection": {
+      "retainSessions": false,
+      "retainTags": ["pilot:negative-selection"],
+      "retainMetadata": {"project": "negative-selection", "source": "pi-project-workspace"},
+      "toolGuideExtra": "Bounded negative-selection pilot: recalled source text is evidence of what a source states, not verified truth. Preserve citations and conflicting snapshots. Do not import outside the explicitly approved inventory or overwrite source documents."
+    }
+  },
+  "disabled": false,
+  "autoUpdate": false,
+  "codebaseSurvey": false,
+  "autoSeed": false,
+  "gitIngest": "none",
+  "manageBankConfig": false,
+  "retainSessions": true,
+  "autoInject": "recall",
+  "recallOptions": {
+    "types": [
+      "world",
+      "experience"
+    ],
+    "budget": "low",
+    "max_tokens": 1500
+  },
+  "pageTriggerType": "manual",
+  "pages": {
+    "Architecture": false,
+    "Component map": false,
+    "Conventions": false,
+    "Decisions": false,
+    "Initiatives": false
+  },
+  "maxParallelRetains": 1,
+  "retainTags": [
+    "trial:local-only",
+    "synthetic-test"
+  ],
+  "retainMetadata": {
+    "environment": "local-trial",
+    "source": "pi-hindsight-test-sandbox"
+  },
+  "logLevel": "warn"
+}

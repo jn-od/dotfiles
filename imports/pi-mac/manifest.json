@@ -1,0 +1,250 @@
+{
+  "files": [
+    {
+      "path": ".pi/agent/AGENTS.md",
+      "sha256": "5948026eadbf60fe9f21f8d9050e966a9b5f4f3dbf90fd34978339c07f33ab78",
+      "bytes": 4791,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/aws-auth/references/roles.md",
+      "sha256": "dc7d93b5747dae83bc94740321e5ffda530185f024c4d4969244ebdfa9c23488",
+      "bytes": 6845,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/aws-auth.md",
+      "sha256": "735b9e65b45b3abf843b9790a6b285c41d5c21f63ab6cd778eb5e84ac3dffab0",
+      "bytes": 9968,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/mcp-manager/mcps.yaml",
+      "sha256": "d7b56684bd33467f2fbd4e3dfd9aed588cab4295fc529e108067686e92387a6d",
+      "bytes": 12934,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/mcp-manager/references/browser-auth.md",
+      "sha256": "216d450902129c8c267412d06c873352bb36bd1bddab5cf2743285d662dffdc7",
+      "bytes": 6263,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/mcp-manager/scripts/hosted_projects_request.py",
+      "sha256": "3d42f46c794cb691c13ab26b80a4bd633ea2676344bd3e0e9d3623ab74babadc",
+      "bytes": 11095,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/agents/mcp-manager/scripts/login.py",
+      "sha256": "bb3b84989ac9e8a0bd89f22d71fad2c06fb241ec4df1fa87aed0792a5d96e771",
+      "bytes": 10533,
+      "mode": "0o755"
+    },
+    {
+      "path": ".pi/agent/agents/mcp-manager/scripts/test_login.py",
+      "sha256": "3fe44b65966abfeda7e7bb1e980f32e6f6ab7c970e61d253808759967bc93f6d",
+      "bytes": 4943,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/agents/mcp-manager/scripts/test_policy.py",
+      "sha256": "f51fcce72cce399c87d3212ea7338c0c2811a1c72792453cefc906ce90600b37",
+      "bytes": 5039,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/agents/mcp-manager.md",
+      "sha256": "138bbf732d9ae642c30ca2a1a096f244c888301d4850fb01e49cda06bfadfdeb",
+      "bytes": 11934,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/rdi-manager/references/operations.md",
+      "sha256": "6f6eae14246cec6793f7028dea5823801439a2e6d92d73d83bc9c47d6f22468c",
+      "bytes": 7269,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/rdi-manager/scripts/rdi-control.py",
+      "sha256": "201ef7dac1e7aa7be3267d28fee3ab776dfbc9ad353b8ee46937b751d48f1d57",
+      "bytes": 17026,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/rdi-manager/tests/control_test.py",
+      "sha256": "94d993cfa9d9196772c6629cc90653831d513c07ce0e7621f31ec110fdd9dc8f",
+      "bytes": 16577,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/agents/rdi-manager.md",
+      "sha256": "a603defc511135d5512a307c55578449ca0ed96df5a289a47fcd7388f1172f93",
+      "bytes": 9588,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/auth-subagents/README.md",
+      "sha256": "1f52a1944e558fb9ff245ed61c74e7ad83cd0c3428eb780ecfe267472c868a2e",
+      "bytes": 6526,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/auth-subagents/index.ts",
+      "sha256": "5a63ad1c57c641362140aaf7694ea758bd18c565f63977157fd91f180dc820b1",
+      "bytes": 4810,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/auth-subagents/runtime.mjs",
+      "sha256": "59e0793e0316cd2357bc0cb125095857b50aab2a315c67d88213fc33cce98587",
+      "bytes": 6676,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/auth-subagents/tests/fake-pi.mjs",
+      "sha256": "903b1b9705f536a793c5b880929ceaecf858778d6a530ad0eb057df5d78849f0",
+      "bytes": 1694,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/auth-subagents/tests/helpers_test.py",
+      "sha256": "5667197244fbc1d2cc6c25ae3988342a7ed4a8f204ae751fb9b3b2fcb97b2b3c",
+      "bytes": 9211,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/auth-subagents/tests/runtime.test.mjs",
+      "sha256": "9245fc99aa44fc6be7910dea1ac27f02fdc78561d32812d149f467ced01526b0",
+      "bytes": 5513,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/auth-subagents/worker.mjs",
+      "sha256": "15ed77dbe5486d99b3064d27e53ae71f1d8314f3f3354bb97662baa67be81a78",
+      "bytes": 3692,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/rdi-manager/README.md",
+      "sha256": "7a9ccaec2e1568bdebf7f1bdfb4f3fc6e92fcf7ed9c36c33e66ddd58444c6f40",
+      "bytes": 3633,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/rdi-manager/index.ts",
+      "sha256": "198fad48999891dcff986337dd208483f330349254d73813e028a325896181e7",
+      "bytes": 4389,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/extensions/rdi-manager/tests/runtime.test.mjs",
+      "sha256": "ca027143883bde7035f126310acb9190efe309e7f2a7a37a552523da88553c11",
+      "bytes": 2349,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/mcp.json",
+      "sha256": "8dfa33850b0594611c30d73ffa4d8f4963385c0fdcf886354e56d3c0ad5cdf0f",
+      "bytes": 1525,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/models.json",
+      "sha256": "b3d6b8e9e13594ce24d82c4418a18ed9817f82461d3c9c018ff6f54cc6ac3dcf",
+      "bytes": 4902,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/settings.json",
+      "sha256": "e7eb58027341a234093ade44b80d382a6855d6567806660b5e8830b9948eff88",
+      "bytes": 256,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/skills/archive-transcribed-calendar-events/SKILL.md",
+      "sha256": "871e3271bf08f39ca42d386a0142b5578c0bfaa28a95c2ec9b112458eb8478f4",
+      "bytes": 17099,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/skills/archive-transcribed-calendar-events/references/calendar-event-json.md",
+      "sha256": "bda973e7615e4b28aafff05148b60bbaddd0bc6fa18b5384dd3a94700f3a1e0a",
+      "bytes": 3394,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/skills/aws-agent-auth/SKILL.md",
+      "sha256": "0d68d11d17b585f14fb690590e1d26172b9c10b38be54830374549840f8d5e01",
+      "bytes": 2653,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/skills/aws-agent-auth/scripts/aws-agent-auth.py",
+      "sha256": "efa1f6524d06afe873bb1776d07adc5537d187371e599f135441fd9eeec93993",
+      "bytes": 13157,
+      "mode": "0o755"
+    },
+    {
+      "path": ".pi/agent/skills/hindsight-coding-agent/SKILL.md",
+      "sha256": "44b897b391b3089b4d8a08ba6baf8ca993c1f2860211404e5d8977127fd737b4",
+      "bytes": 82920,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/skills/mcp-agent-auth/SKILL.md",
+      "sha256": "9043c25f6059d2c483c7e3c12d434e21e657944d6661ae74a443a3d15a8b8ea7",
+      "bytes": 3480,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/skills/mcp-agent-auth/agents/openai.yaml",
+      "sha256": "63267ae403e0a13695f0d7cf36bd201815c68e923cb26bc69c74d75a848de4bd",
+      "bytes": 230,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/skills/rdi-manager/SKILL.md",
+      "sha256": "320d1ce9d8aea1cbcb675812dc537ded736ca158d059f260bfae763820ba99d6",
+      "bytes": 2242,
+      "mode": "0o644"
+    },
+    {
+      "path": ".pi/agent/hindsight-test/README.md",
+      "sha256": "5870893244d61c93be49fe47826cd720ff7f0df4e9cad3e6604a704e0298619e",
+      "bytes": 18311,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/hindsight-test/requirements.freeze.txt",
+      "sha256": "1802bbc571682e604819394c342ad2fdb681bbd9d65d43c875a17f91cb16ac71",
+      "bytes": 3964,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/hindsight-test/bin/service.py",
+      "sha256": "c1dbba47196f8db48b0a6d319ed3c821a11f315a867ca61a195605ce4576ca88",
+      "bytes": 10403,
+      "mode": "0o700"
+    },
+    {
+      "path": ".pi/agent/hindsight-test/bin/pi-extension.mjs",
+      "sha256": "6d88b3df3a75b5f418dc6a6bad09492dc6774da6950bb59e10ba1218d876de40",
+      "bytes": 1954,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/hindsight-test/bin/local_auth.py",
+      "sha256": "44eda4f0a80ec816a1066b94925e0c781a10892490f2ad16986d0d30f7fdb795",
+      "bytes": 1085,
+      "mode": "0o600"
+    },
+    {
+      "path": ".pi/agent/hindsight-test/bin/local_api.py",
+      "sha256": "ade69b12955b275ee2259e0170e990ce7ee6d6d0da417cfb2a6c54caf6047948",
+      "bytes": 2423,
+      "mode": "0o600"
+    }
+  ]
+}

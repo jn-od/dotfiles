@@ -1,0 +1,23 @@
+{{- $defaultProfile := ternary "mac" "rdi" (eq .chezmoi.os "darwin") -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "mac" "rdi") $defaultProfile -}}
+{{- $defaultCodeRoot := joinPath .chezmoi.homeDir (ternary "src/code" "code" (eq $profile "mac")) -}}
+{{- $codeRoot := promptStringOnce . "codeRoot" "Opendoor checkout" $defaultCodeRoot -}}
+{{- $manageBash := promptBoolOnce . "manageBash" "Manage Bash startup files" (eq $profile "rdi") -}}
+{{- $manageCodex := promptBoolOnce . "manageCodex" "Manage Codex configuration" (eq $profile "rdi") -}}
+{{- $managePi := promptBoolOnce . "managePi" "Manage Pi configuration" true -}}
+{{- $managePiModels := promptBoolOnce . "managePiModels" "Manage Mac-local Pi gateway models" (eq $profile "mac") -}}
+{{- $enableHindsight := promptBoolOnce . "enableHindsight" "Enable an already-provisioned local Hindsight integration" false -}}
+# Machine-local configuration. Never commit this generated file or credentials.
+[data]
+profile = {{ $profile | quote }}
+codeRoot = {{ $codeRoot | quote }}
+manageBash = {{ $manageBash }}
+manageCodex = {{ $manageCodex }}
+manageCodexPlugins = {{ if hasKey . "manageCodexPlugins" }}{{ .manageCodexPlugins }}{{ else }}true{{ end }}
+manageCodexRules = {{ if hasKey . "manageCodexRules" }}{{ .manageCodexRules }}{{ else }}false{{ end }}
+managePi = {{ $managePi }}
+managePiModels = {{ $managePiModels }}
+enableHindsight = {{ $enableHindsight }}
+piGatewayUrl = {{ get . "piGatewayUrl" | default "http://127.0.0.1:45276/v1" | quote }}
+piGatewayKeyCommand = {{ get . "piGatewayKeyCommand" | default "!'/usr/local/opendoor/libexec/od-ai/od-ai-key' local-get" | quote }}
+hindsightPluginPath = {{ get . "hindsightPluginPath" | default (joinPath .chezmoi.homeDir ".pi/agent/hindsight-test/bin/pi-extension.mjs") | quote }}

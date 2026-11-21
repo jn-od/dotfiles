@@ -1,0 +1,8 @@
+{
+{{- if .managePiModels }}
+  "defaultProvider": "od-ai",
+  "defaultModel": "opendoor/gpt-6.1-sol",
+{{- end }}
+  "defaultThinkingLevel": "xhigh",
+  "extensions": [{{ if .enableHindsight }}{{ .hindsightPluginPath | toJson }}{{ end }}]
+}

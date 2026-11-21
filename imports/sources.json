@@ -1,0 +1,44 @@
+{
+  "captured_at_utc": "2026-11-21T03:51:43.402733+00:00",
+  "intended_repository": "https://github.com/jn-od/dotfiles",
+  "required_visibility": "private",
+  "upstreams": [
+    {
+      "repository": "https://github.com/jn-od/bash-config",
+      "commit": "f0f4cd908edb73c29593c4f6e8ab3315f309ae8f",
+      "files": [
+        ".bashrc",
+        ".bash_aliases"
+      ]
+    },
+    {
+      "repository": "https://github.com/jn-od/codex-config",
+      "commit": "487c1dbc5c780b8ab1542ead122d805b062bbe5f",
+      "source_file_count": 571,
+      "source_bytes": 41281418,
+      "manifest": "imports/codex-config/backup-manifest.json"
+    }
+  ],
+  "pi": {
+    "source_root": "/Users/jonathan.norton@opendoor.com/.pi/agent",
+    "observed_version": "1.5.2",
+    "manifest": "imports/pi-mac/manifest.json",
+    "source_config_file_count": 35
+  },
+  "hindsight_config": {
+    "source_path": "/Users/jonathan.norton@opendoor.com/.hindsight/coding-agent.json",
+    "snapshot": "optional/hindsight/coding-agent.json",
+    "sha256": "24db270659ec4ebed4a41c6d5d24522e21a8817d093e012c5bb7d2038bca2553"
+  },
+  "exclusions": [
+    "credentials and OAuth stores",
+    "session transcripts and histories",
+    "subagent and login-process state",
+    "logs and databases",
+    "Hindsight ingested documents and memory corpus",
+    "Hindsight API token and private backup bundles",
+    "installed executables, packages, virtualenvs, node_modules, and model weights",
+    "bytecode and general runtime caches"
+  ],
+  "intentional_cache_path_exception": "Codex plugin and bundled-marketplace source snapshots from the original backup are retained."
+}

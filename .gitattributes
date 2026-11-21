@@ -1,0 +1,6 @@
+# Preserve imported file hashes across Git clients; do not normalize line endings.
+* -text
+# Three imported third-party notice files have intentional CRLF/whitespace.
+**/chart_check.NOTICES.txt -whitespace
+home/private_dot_codex/plugins/** linguist-vendored
+home/private_dot_codex/dot_tmp/** linguist-vendored

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Auth Delegation"
+  short_description: "Delegate routine auth or machine setup"
+  default_prompt: "Use $databricks-agent-auth to delegate Databricks authentication to the appropriate subagent."

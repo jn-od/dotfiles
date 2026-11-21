@@ -1,0 +1,242 @@
+# Add MCP-specific setup/auth commands and context here; the workflow is generic.
+version: 1
+client:
+  name: codex
+  config_file: ~/.codex/config.toml
+  config_root_env: CODEX_HOME
+  servers_key: mcp_servers
+  inspect_command: [codex, mcp, list, --json]
+contexts:
+  runlayer:
+    origin: https://opendoor.runlayer.com
+    source: Server URLs imported from the current Codex configuration on 2026-11-12; recheck live configuration before changing an installed entry.
+    notes:
+      - 'Prerequisite: installed Codex CLI and user access to the selected Runlayer integration.'
+      - The install command registers an HTTP MCP with Codex; it may start OAuth immediately. Handle the existing process according to the requested install/authorize mode.
+      - Each proxy has its own OAuth resource/scope. Shared hosting does not prove that authorization for another entry is sufficient.
+      - Normal login may open a browser. The remote command enables pasted callback input; still open its URL through VS Code forwarding on Remote-SSH.
+      - Poll for automatic login completion after opening a local tab. Request the redirect URL only if the process remains pending and manual input is necessary.
+      - Use metadata or a fresh random empty-result search for verification; do not fetch unrelated messages or documents.
+      - A successful login command saves OAuth credentials. A successful read-only probe verifies end-to-end access. This catalog does not store authentication status.
+mcps:
+  snowflake-mcp-od:
+    context:
+      provider: runlayer
+      purpose: Snowflake SQL and semantic analytics.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/1ebaa47a-c036-4960-9bd6-e3eb54b7ea6c/mcp
+    install:
+      commands:
+        - [codex, mcp, add, snowflake-mcp-od, --url, 'https://opendoor.runlayer.com/api/v1/proxy/1ebaa47a-c036-4960-9bd6-e3eb54b7ea6c/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, snowflake-mcp-od]
+      remote_commands:
+        - [codex, mcp, login, snowflake-mcp-od, --no-browser]
+    verify:
+      tool: mcp__snowflake_mcp_od__run_sql_query
+      arguments:
+        sql: SELECT CURRENT_USER() AS AUTHENTICATED_USER
+  linear:
+    context:
+      provider: runlayer
+      purpose: Linear issues, projects, and workspace users.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/47f4f050-161d-443d-b1c8-8e7fb11a00c2/mcp
+    install:
+      commands:
+        - [codex, mcp, add, linear, --url, 'https://opendoor.runlayer.com/api/v1/proxy/47f4f050-161d-443d-b1c8-8e7fb11a00c2/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, linear]
+      remote_commands:
+        - [codex, mcp, login, linear, --no-browser]
+    verify:
+      tool: mcp__linear__get_user
+      arguments:
+        query: me
+  slack-od:
+    context:
+      provider: runlayer
+      purpose: Slack workspace, channels, and messages.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/a0d79462-c2a0-4883-a75e-8a5d2786927d/mcp
+    install:
+      commands:
+        - [codex, mcp, add, slack-od, --url, 'https://opendoor.runlayer.com/api/v1/proxy/a0d79462-c2a0-4883-a75e-8a5d2786927d/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, slack-od]
+      remote_commands:
+        - [codex, mcp, login, slack-od, --no-browser]
+    verify:
+      tool: mcp__slack_od__get_team_info
+      arguments: {}
+  glean-remote:
+    context:
+      provider: runlayer
+      purpose: Internal company knowledge discovery and retrieval.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/cc485b1f-a709-410b-bd4b-4af56e6a6744/mcp
+    install:
+      commands:
+        - [codex, mcp, add, glean-remote, --url, 'https://opendoor.runlayer.com/api/v1/proxy/cc485b1f-a709-410b-bd4b-4af56e6a6744/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, glean-remote]
+      remote_commands:
+        - [codex, mcp, login, glean-remote, --no-browser]
+    verify:
+      tool: mcp__glean_remote__memory_schema
+      arguments:
+        _user_goal: '{user_goal}'
+  google-sheets:
+    context:
+      provider: runlayer
+      purpose: Google Sheets spreadsheets.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/29542018-75fc-4a58-87fc-95920a97fe19/mcp
+    install:
+      commands:
+        - [codex, mcp, add, google-sheets, --url, 'https://opendoor.runlayer.com/api/v1/proxy/29542018-75fc-4a58-87fc-95920a97fe19/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, google-sheets]
+      remote_commands:
+        - [codex, mcp, login, google-sheets, --no-browser]
+    verify:
+      tool: mcp__google_sheets__search
+      arguments:
+        query: '{probe_nonce}'
+        max_results: 1
+  google-docs:
+    context:
+      provider: runlayer
+      purpose: Google Docs documents.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/7527dfa9-dd77-42d2-835e-7df895d94201/mcp
+    install:
+      commands:
+        - [codex, mcp, add, google-docs, --url, 'https://opendoor.runlayer.com/api/v1/proxy/7527dfa9-dd77-42d2-835e-7df895d94201/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, google-docs]
+      remote_commands:
+        - [codex, mcp, login, google-docs, --no-browser]
+    verify:
+      tool: mcp__google_docs__search
+      arguments:
+        query: '{probe_nonce}'
+        pageSize: 1
+  gmail:
+    context:
+      provider: runlayer
+      purpose: Gmail messages and labels.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/fe603c74-2990-4696-90ad-ded2c57481f0/mcp
+    install:
+      commands:
+        - [codex, mcp, add, gmail, --url, 'https://opendoor.runlayer.com/api/v1/proxy/fe603c74-2990-4696-90ad-ded2c57481f0/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, gmail]
+      remote_commands:
+        - [codex, mcp, login, gmail, --no-browser]
+    verify:
+      tool: mcp__gmail__list_labels
+      arguments: {}
+  google-calendar:
+    context:
+      provider: runlayer
+      purpose: Google Calendar calendars and events.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/172fac3a-624e-4dac-b33a-5b3edf91b845/mcp
+    install:
+      commands:
+        - [codex, mcp, add, google-calendar, --url, 'https://opendoor.runlayer.com/api/v1/proxy/172fac3a-624e-4dac-b33a-5b3edf91b845/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, google-calendar]
+      remote_commands:
+        - [codex, mcp, login, google-calendar, --no-browser]
+    verify:
+      tool: mcp__google_calendar__list_calendars
+      arguments:
+        showHidden: false
+  google-forms:
+    context:
+      provider: runlayer
+      purpose: Google Forms and form responses.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/e623384d-39bf-4f33-9d7e-543a3b303753/mcp
+    install:
+      commands:
+        - [codex, mcp, add, google-forms, --url, 'https://opendoor.runlayer.com/api/v1/proxy/e623384d-39bf-4f33-9d7e-543a3b303753/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, google-forms]
+      remote_commands:
+        - [codex, mcp, login, google-forms, --no-browser]
+    verify:
+      tool: mcp__google_forms__search
+      arguments:
+        query: '{probe_nonce}'
+  google-slides:
+    context:
+      provider: runlayer
+      purpose: Google Slides presentations.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/8d31244e-4b94-4fd6-8117-1cae87b21679/mcp
+    install:
+      commands:
+        - [codex, mcp, add, google-slides, --url, 'https://opendoor.runlayer.com/api/v1/proxy/8d31244e-4b94-4fd6-8117-1cae87b21679/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, google-slides]
+      remote_commands:
+        - [codex, mcp, login, google-slides, --no-browser]
+    verify:
+      tool: mcp__google_slides__search
+      arguments:
+        query: '{probe_nonce}'
+        pageSize: 1
+  google-drive:
+    context:
+      provider: runlayer
+      purpose: Google Drive files, folders, and metadata.
+    transport: streamable-http
+    configuration:
+      url: https://opendoor.runlayer.com/api/v1/proxy/76335da3-6dbe-4da0-8d7d-9ff9e0aac472/mcp
+    install:
+      commands:
+        - [codex, mcp, add, google-drive, --url, 'https://opendoor.runlayer.com/api/v1/proxy/76335da3-6dbe-4da0-8d7d-9ff9e0aac472/mcp']
+    auth:
+      method: oauth
+      commands:
+        - [codex, mcp, login, google-drive]
+      remote_commands:
+        - [codex, mcp, login, google-drive, --no-browser]
+    verify:
+      tool: mcp__google_drive__get_metadata
+      arguments:
+        file_id: root

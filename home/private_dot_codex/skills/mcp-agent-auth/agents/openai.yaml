@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCP Setup and Auth"
+  short_description: "Delegate MCP setup and login to mcp-manager"
+  default_prompt: "Use $mcp-agent-auth to delegate installation or authorization of the requested MCPs to mcp-manager."

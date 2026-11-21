@@ -1,0 +1,9 @@
+{
+  "defaultProvider": "od-ai",
+  "defaultModel": "opendoor/gpt-6.1-sol",
+  "defaultThinkingLevel": "xhigh",
+  "lastChangelogVersion": "1.5.2",
+  "extensions": [
+    "/Users/jonathan.norton@opendoor.com/.pi/agent/hindsight-test/bin/pi-extension.mjs"
+  ]
+}

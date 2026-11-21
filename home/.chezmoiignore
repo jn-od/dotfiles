@@ -1,0 +1,27 @@
+# Ignore target paths, not source-state names. No exact_ directories or removals.
+{{ if not .manageBash -}}
+.bashrc
+.bash_aliases
+{{ end -}}
+{{ if not .manageCodex -}}
+.codex
+{{ else -}}
+{{ if not .manageCodexRules -}}
+.codex/rules
+{{ end -}}
+{{ if not .manageCodexPlugins -}}
+.codex/plugins
+.codex/.tmp
+{{ end -}}
+{{ end -}}
+{{ if not .managePi -}}
+.pi
+{{ else if not .managePiModels -}}
+.pi/agent/models.json
+{{ end -}}
+{{ if not (or .manageCodex .managePi) -}}
+.local/bin/aws-agent-auth
+{{ end -}}
+{{ if not .manageCodex -}}
+.local/bin/databricks-agent-auth
+{{ end -}}

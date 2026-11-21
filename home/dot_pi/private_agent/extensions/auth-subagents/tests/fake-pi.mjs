@@ -1,0 +1,25 @@
+import * as fs from "node:fs";
+const args = process.argv.slice(2);
+let task = "";
+for await (const chunk of process.stdin) task += chunk;
+const file = args[args.indexOf("--session") + 1];
+let history = [];
+if (fs.existsSync(file)) history = JSON.parse(fs.readFileSync(file, "utf8"));
+history.push(task);
+fs.writeFileSync(file, JSON.stringify(history), { mode: 0o600 });
+fs.writeFileSync(file + ".args", JSON.stringify(args), { mode: 0o600 });
+const emit = (value) => process.stdout.write(JSON.stringify(value) + "\n");
+emit({ type: "tool_execution_end", result: { secret: "PRIVATE_TOOL_OUTPUT" } });
+emit({ type: "message_end", message: { role: "assistant", content: [{ type: "thinking", thinking: "PRIVATE_THINKING" }, { type: "toolCall", name: "private", arguments: { secret: "PRIVATE_ARGUMENT" } }], stopReason: "toolUse" } });
+console.error("PRIVATE_STDERR");
+if (task === "SLOW") await new Promise((resolve) => setTimeout(resolve, 800));
+if (task === "CRASH") process.exit(3);
+if (task === "BAD_JSON") process.stdout.write("not-json\n");
+const text = task === "HUGE" ? "x".repeat(25_000) : JSON.stringify({ turn: history.length, task, unicode: "漢字\u2028safe" });
+// Deliberately split a UTF-8 code point across pipe writes.
+const event = Buffer.from(JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text }], stopReason: task === "MODEL_ERROR" ? "error" : "stop" } }) + "\n");
+const split = event.indexOf(Buffer.from("漢")) + 1;
+process.stdout.write(event.subarray(0, split));
+await new Promise((resolve) => setTimeout(resolve, 5));
+process.stdout.write(event.subarray(split));
+emit({ type: "agent_settled", aborted: task === "ABORTED" });

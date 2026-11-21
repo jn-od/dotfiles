@@ -1,0 +1,169 @@
+prefix_rule(pattern=["git", "status"], decision="allow")
+prefix_rule(pattern=["find", {{ .chezmoi.homeDir | toJson }}], decision="allow")
+prefix_rule(pattern=["rg"], decision="allow")
+prefix_rule(pattern=["git", "-C", "code", "show"], decision="allow")
+prefix_rule(pattern=["git", "-C", "code", "log", "--all", "--oneline", "-Sbuild_offer_date_requests", "--", "py"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "git", "add"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh", "pr", "view"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "databricks"], decision="allow")
+prefix_rule(pattern=["sleep", "50"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "poetry", "run", "pytest"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "py/tools/ruff", "check"], decision="allow")
+prefix_rule(pattern=["jq", "-r", ".[] | select(.settings.name | test(\"uw.router|uw_router\"; \"i\")) | [.job_id, .settings.name] | @tsv"], decision="allow")
+prefix_rule(pattern=["jq", "{state: .state, start_time: .start_time, tasks: [.tasks[] | {task_key, state}]}"], decision="allow")
+prefix_rule(pattern=["jq", "{state: .state, tasks: [.tasks[] | {task_key, state, run_id}]}"], decision="allow")
+prefix_rule(pattern=["jq", "{error, error_trace, notebook_output}"], decision="allow")
+prefix_rule(pattern=["jq", "{start_time, setup_duration, execution_duration, cleanup_duration, run_duration, state: .state.life_cycle_state}"], decision="allow")
+prefix_rule(pattern=["jq", "{run_duration, setup_duration, execution_duration, state: .state}"], decision="allow")
+prefix_rule(pattern=["jq", "{run_duration, state: .state, task: .tasks[0].state}"], decision="allow")
+prefix_rule(pattern=["jq", "{run_duration, state: .state.life_cycle_state, result: .state.result_state}"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "poetry", "run", "python"], decision="allow")
+prefix_rule(pattern=["jq", "-r", ".tasks[0].run_id"], decision="allow")
+prefix_rule(pattern=["jq", "-r", ".notebook_output.result"], decision="allow")
+prefix_rule(pattern=["jq", "{run_duration, state: .state, tasks: [.tasks[] | {task_key, run_id, state}]}"], decision="allow")
+prefix_rule(pattern=["jq", "{experiment_as_of_date, maturity_buffer_days, latest_eligible_sample_date, folds, training_count, validation_count, validation_min_as_of_date, validation_max_as_of_date, logged_model_id, all, exact_reference, censored_delist, routing_coverage: .routing_evaluation.coverage}"], decision="allow")
+prefix_rule(pattern=["jq", "{run_id, run_name, run_page_url, state, start_time, end_time}"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "poetry", "run", "python", "-c", "import json, mlflow; mlflow.set_tracking_uri('databricks'); m = mlflow.get_logged_model('m-fbbb506b012b4c02ba66836c3240a8c5'); print(json.dumps({'model_id': m.model_id, 'name': m.name, 'status': str(m.status), 'source_run_id': m.source_run_id, 'experiment_id': m.experiment_id, 'metric_count': len(m.metrics or []), 'metrics': [{'key': x.key, 'value': x.value, 'step': x.step, 'dataset_name': x.dataset_name} for x in (m.metrics or [])]}, default=str))"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "poetry", "run", "python", "artifacts/uw_router_training_splits_v2.py"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "poetry", "run", "mypy"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "poetry", "run", "pylint"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "../../tools/ruff", "check"], decision="allow")
+prefix_rule(pattern=["jq", "{run_id, tasks: [.tasks[] | {task_key, run_id, state}]}"], decision="allow")
+prefix_rule(pattern=["jq", "{cluster_id, state, state_message}"], decision="allow")
+prefix_rule(pattern=["jq", "{run_id, metadata, error: .error, error_trace: .error_trace, notebook_output: .notebook_output}"], decision="allow")
+prefix_rule(pattern=["jq", ".[] | {run_id, run_name, state}"], decision="allow")
+prefix_rule(pattern=["jq", "{run_id, tasks: [.tasks[]? | {task_key, run_id, state}]}"], decision="allow")
+prefix_rule(pattern=["jq", "{error: .error, notebook_output: .notebook_output, error_trace: .error_trace}"], decision="allow")
+prefix_rule(pattern=["jq", "{run_id, state, tasks: [.tasks[]? | {task_key, run_id, state}]}"], decision="allow")
+prefix_rule(pattern=["git", "add", "py/projects/mdf/mdf/models/uw_router/README.md", "py/projects/mdf/mdf/models/uw_router/steps/sample_staging.py", "py/projects/mdf/mdf/models/uw_router/tests/test_sample_staging.py", "py/projects/mdf/mdf/models/uw_router/notebooks/materialize_01_05_sample_stages.py"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh", "run", "view", "32879230056", "--repo", "opendoor-labs/code", "--job", "97904447589", "--log"], decision="allow")
+prefix_rule(pattern=["aws", "--version"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh", "api", "--header", "Accept: application/vnd.github+json", "/repos/opendoor-labs/code/actions/jobs/97905296896/logs"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh", "run", "view", "32879230056", "--repo", "opendoor-labs/code", "--json", "jobs"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh", "pr"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "git", "ls-remote"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh", "api"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "git", "push"], decision="allow")
+prefix_rule(pattern=["rm", "-rf", "/tmp/uw-router-sample-pr.1754sR/code/.git/ruff"], decision="allow")
+prefix_rule(pattern=["git", "push"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh", "run", "view"], decision="allow")
+prefix_rule(pattern=["git", "remote", "-v"], decision="allow")
+prefix_rule(pattern=["gh", "auth"], decision="allow")
+prefix_rule(pattern=["aws", "sts"], decision="allow")
+prefix_rule(pattern=["codex", "mcp", "login"], decision="allow")
+# Allow all direct invocations of the Databricks CLI and jq JSON CLI.
+prefix_rule(pattern=["databricks"], decision="allow")
+prefix_rule(pattern=["jq"], decision="allow")
+# Also allow jq through the repository's usual direnv wrapper.
+prefix_rule(pattern=["direnv", "exec", ".", "jq"], decision="allow")
+# Allow all direct invocations of sed and the repository's direnv wrapper.
+prefix_rule(pattern=["sed"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "sed"], decision="allow")
+prefix_rule(pattern=["sed", "-n", "1,300p", "/tmp/uw_router_join_diagnostic.py"], decision="allow")
+
+# Allow git and gh globally, with deletion-capable command families requiring approval.
+prefix_rule(pattern=["git"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "git"], decision="allow")
+prefix_rule(pattern=["gh"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh"], decision="allow")
+
+# Git branch deletion and remote ref deletion. The whole families prompt because
+# deletion can be encoded through flags or refspecs that prefix rules cannot inspect.
+prefix_rule(
+    pattern=["git", "branch"],
+    decision="prompt",
+    justification="Git branch operations can delete local branches; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "git", "branch"],
+    decision="prompt",
+    justification="Git branch operations can delete local branches; approve explicitly.",
+)
+prefix_rule(
+    pattern=["git", "push"],
+    decision="prompt",
+    justification="Git push can delete remote branches through delete flags or refspecs; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "git", "push"],
+    decision="prompt",
+    justification="Git push can delete remote branches through delete flags or refspecs; approve explicitly.",
+)
+prefix_rule(
+    pattern=["git", "update-ref"],
+    decision="prompt",
+    justification="Git update-ref can delete refs; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "git", "update-ref"],
+    decision="prompt",
+    justification="Git update-ref can delete refs; approve explicitly.",
+)
+prefix_rule(
+    pattern=["git", "remote", "prune"],
+    decision="prompt",
+    justification="Git remote prune can delete stale remote-tracking branches; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "git", "remote", "prune"],
+    decision="prompt",
+    justification="Git remote prune can delete stale remote-tracking branches; approve explicitly.",
+)
+
+# GitHub repository, branch, and pull-request deletion-capable operations.
+prefix_rule(
+    pattern=["gh", "repo", "delete"],
+    decision="prompt",
+    justification="This deletes a GitHub repository; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "gh", "repo", "delete"],
+    decision="prompt",
+    justification="This deletes a GitHub repository; approve explicitly.",
+)
+prefix_rule(
+    pattern=["gh", "api"],
+    decision="prompt",
+    justification="GitHub API calls can delete repositories, branches, or pull requests; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "gh", "api"],
+    decision="prompt",
+    justification="GitHub API calls can delete repositories, branches, or pull requests; approve explicitly.",
+)
+prefix_rule(
+    pattern=["gh", "pr", "close"],
+    decision="prompt",
+    justification="This closes a pull request and may delete its branch; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "gh", "pr", "close"],
+    decision="prompt",
+    justification="This closes a pull request and may delete its branch; approve explicitly.",
+)
+prefix_rule(
+    pattern=["gh", "pr", "merge"],
+    decision="prompt",
+    justification="This merges a pull request and may delete its branch; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "gh", "pr", "merge"],
+    decision="prompt",
+    justification="This merges a pull request and may delete its branch; approve explicitly.",
+)
+prefix_rule(
+    pattern=["gh", "pr", "delete-branch"],
+    decision="prompt",
+    justification="This deletes a pull-request branch; approve explicitly.",
+)
+prefix_rule(
+    pattern=["direnv", "exec", ".", "gh", "pr", "delete-branch"],
+    decision="prompt",
+    justification="This deletes a pull-request branch; approve explicitly.",
+)
+# Read-only GitHub API helper; raw gh api remains approval-gated.
+prefix_rule(pattern=["gh-read"], decision="allow")
+prefix_rule(pattern=["direnv", "exec", ".", "gh-read"], decision="allow")
+prefix_rule(pattern=["timeout", "20s", "env", "GIT_TRACE=1", "GIT_TERMINAL_PROMPT=0", "git", "-c", "url.https://github.com:443/opendoor-labs/.insteadOf=https://github.com/opendoor-labs/", "ls-remote", "--heads", "origin", "jn-uw-router-feature-set-materialization"], decision="allow")
+prefix_rule(pattern=["timeout", "20s", "env", "GIT_TRACE=1", "GIT_TERMINAL_PROMPT=0", "git"], decision="allow")
+prefix_rule(pattern=["env", "GIT_TERMINAL_PROMPT=0", "git", "-c", "url.https://github.com/opendoor-labs/.insteadOf=https://github.com/opendoor-labs/", "push", "-u", "origin", "jn-uw-router-feature-set-materialization"], decision="allow")
