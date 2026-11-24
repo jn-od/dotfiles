@@ -1,0 +1,65 @@
+name: Dotfiles checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - name: Install current chezmoi and gitleaks with release checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/dotfiles-bin"
+          mkdir -p "$bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          os=$(uname -s | tr '[:upper:]' '[:lower:]')
+          arch=$(uname -m)
+          for name in chezmoi gitleaks; do
+            case "$name" in
+              chezmoi) repo=twpayne/chezmoi; cpu=$arch; [ "$cpu" != x86_64 ] || cpu=amd64 ;;
+              gitleaks) repo=gitleaks/gitleaks; cpu=$arch; [ "$cpu" != x86_64 ] || cpu=x64 ;;
+            esac
+            tag=$(gh release view --repo "$repo" --json tagName --jq .tagName)
+            version=${tag#v}
+            asset="${name}_${version}_${os}_${cpu}.tar.gz"
+            checksums="${name}_${version}_checksums.txt"
+            stage="$RUNNER_TEMP/$name-download"
+            mkdir -p "$stage"
+            gh release download "$tag" --repo "$repo" --pattern "$asset" --pattern "$checksums" --dir "$stage"
+            (
+              cd "$stage"
+              awk -v asset="$asset" '$2 == asset { print }' "$checksums" > selected.sha256
+              test "$(wc -l < selected.sha256)" -eq 1
+              shasum -a 256 -c selected.sha256
+              tar -xzf "$asset" "$name"
+              install -m 755 "$name" "$bin/$name"
+            )
+          done
+      - name: Install current Pi (no version pin)
+        run: npm install --global --ignore-scripts --no-audit --no-fund @earendil-works/pi-coding-agent@latest
+      - name: Profile, sync safety and installed-Pi tests
+        run: ./scripts/check
+      - name: Secret scan
+        run: gitleaks dir . --redact --config .gitleaks.toml

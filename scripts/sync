@@ -1,0 +1,19 @@
+#!/bin/sh
+# Explicit receive-side sync. Never stash, auto-commit, force-push, or discard edits.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+case "${1:-}" in
+  ""|--apply) ;;
+  *) printf "Usage: %s [--apply]\n" "$0" >&2; exit 2 ;;
+esac
+cd "$root"
+if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+  printf "Local edits exist. Commit/push or resolve them explicitly before syncing. Nothing changed.\n" >&2
+  exit 1
+fi
+export GIT_TERMINAL_PROMPT=0
+git pull --ff-only
+"$root/scripts/chezmoi" diff
+if [ "${1:-}" = --apply ]; then
+  "$root/scripts/chezmoi" apply --interactive
+fi

@@ -1,7 +1,9 @@
 # Pi authentication subagents
 
-Local Pi 1.5.2 adaptation of the downloaded Codex `aws_auth` and `mcp-manager`
-workflows. No npm dependencies or changes to the managed Pi installation.
+Pi adaptation of the downloaded Codex `aws_auth` and `mcp-manager` workflows.
+No Pi version lock or npm dependency installation. Upgrade Pi normally; run
+`python3 tests/test_pi_runtime.py` from the dotfiles repo to check the installed
+release, and update these extensions when an API changes rather than downgrade Pi.
 
 ## Activate
 
@@ -115,7 +117,7 @@ concurrent-request rejection, failed/malformed/truncated results, AWS shared SSO
 ownership and target identity checks, OAuth PTY callbacks, non-echoing Node
 readline, and explicit login retries.
 
-Also checked against installed Pi 1.5.2: extension/tool and skill discovery with
+Historical capture verification (Pi 1.5.2, not a supported-version restriction): extension/tool and skill discovery with
 no diagnostics; execution of the list tool; all catalog mappings/commands; and a
 real two-turn child conversation that remembered its first-turn marker. That
 smoke test disabled MCP, called no tools, and attempted no AWS/MCP login.

@@ -1,11 +1,35 @@
-# Ignore target paths, not source-state names. No exact_ directories or removals.
+{{- $instructions := true -}}
+{{- if hasKey . "manageAgentInstructions" -}}{{- $instructions = .manageAgentInstructions -}}{{- end -}}
+{{- $codexConfig := false -}}
+{{- if hasKey . "manageCodexConfig" -}}{{- $codexConfig = .manageCodexConfig -}}{{- end -}}
+{{- $manageAwsAgentAuth := true -}}
+{{- if hasKey . "manageAwsAgentAuth" -}}{{- $manageAwsAgentAuth = .manageAwsAgentAuth -}}{{- end -}}
+# Instructions are independent of full harness configuration management.
+{{ if not $instructions -}}
+.agents
+.claude
+.codex/AGENTS.md
+.pi/agent/AGENTS.md
+{{ end -}}
 {{ if not .manageBash -}}
 .bashrc
 .bash_aliases
 {{ end -}}
 {{ if not .manageCodex -}}
-.codex
+{{ if $instructions -}}
+.codex/agents
+.codex/skills
+.codex/config.toml
+.codex/rules
+.codex/plugins
+.codex/.tmp
 {{ else -}}
+.codex
+{{ end -}}
+{{ else -}}
+{{ if not $codexConfig -}}
+.codex/config.toml
+{{ end -}}
 {{ if not .manageCodexRules -}}
 .codex/rules
 {{ end -}}
@@ -15,11 +39,23 @@
 {{ end -}}
 {{ end -}}
 {{ if not .managePi -}}
+{{ if $instructions -}}
+.pi/agent/agents
+.pi/agent/extensions
+.pi/agent/skills
+.pi/agent/settings.json
+.pi/agent/models.json
+.pi/agent/mcp.json
+{{ else -}}
 .pi
+{{ end -}}
 {{ else if not .managePiModels -}}
 .pi/agent/models.json
 {{ end -}}
-{{ if not (or .manageCodex .managePi) -}}
+# With no managed helper, preserve the existing .local directory permissions too.
+{{ if not (or .manageCodex (and .managePi $manageAwsAgentAuth)) -}}
+.local
+{{ else if not $manageAwsAgentAuth -}}
 .local/bin/aws-agent-auth
 {{ end -}}
 {{ if not .manageCodex -}}

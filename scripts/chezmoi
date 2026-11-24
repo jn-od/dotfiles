@@ -1,0 +1,10 @@
+#!/bin/sh
+# This repository has its own machine-local config; never hijack another checkout.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+config=${DOTFILES_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/chezmoi.toml}
+state=${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles/chezmoi
+mkdir -p "$(dirname -- "$config")" "$state" "$cache"
+exec "${CHEZMOI:-chezmoi}" --source "$root" --config "$config" \
+  --persistent-state "$state/chezmoi.boltdb" --cache "$cache" "$@"

@@ -3,20 +3,30 @@
 {{- $defaultCodeRoot := joinPath .chezmoi.homeDir (ternary "src/code" "code" (eq $profile "mac")) -}}
 {{- $codeRoot := promptStringOnce . "codeRoot" "Opendoor checkout" $defaultCodeRoot -}}
 {{- $manageBash := promptBoolOnce . "manageBash" "Manage Bash startup files" (eq $profile "rdi") -}}
-{{- $manageCodex := promptBoolOnce . "manageCodex" "Manage Codex configuration" (eq $profile "rdi") -}}
+{{- $manageCodex := promptBoolOnce . "manageCodex" "Manage Codex agents and skills" true -}}
+{{- $manageAgentInstructions := promptBoolOnce . "manageAgentInstructions" "Manage shared instructions for all harnesses" true -}}
+{{- $manageCodexConfig := promptBoolOnce . "manageCodexConfig" "Replace the full Codex config (normally machine-owned)" false -}}
 {{- $managePi := promptBoolOnce . "managePi" "Manage Pi configuration" true -}}
-{{- $managePiModels := promptBoolOnce . "managePiModels" "Manage Mac-local Pi gateway models" (eq $profile "mac") -}}
+{{- $managePiModels := promptBoolOnce . "managePiModels" "Manage optional od-ai model snapshot (normally gateway-owned)" false -}}
 {{- $enableHindsight := promptBoolOnce . "enableHindsight" "Enable an already-provisioned local Hindsight integration" false -}}
 # Machine-local configuration. Never commit this generated file or credentials.
+# .chezmoiroot selects home/; retain the repository root for custom clone locations.
+sourceDir = {{ .chezmoi.sourceDir | dir | quote }}
+
 [data]
 profile = {{ $profile | quote }}
 codeRoot = {{ $codeRoot | quote }}
 manageBash = {{ $manageBash }}
 manageCodex = {{ $manageCodex }}
+manageAgentInstructions = {{ $manageAgentInstructions }}
+manageCodexConfig = {{ $manageCodexConfig }}
 manageCodexPlugins = {{ if hasKey . "manageCodexPlugins" }}{{ .manageCodexPlugins }}{{ else }}true{{ end }}
 manageCodexRules = {{ if hasKey . "manageCodexRules" }}{{ .manageCodexRules }}{{ else }}false{{ end }}
+manageAwsAgentAuth = {{ if hasKey . "manageAwsAgentAuth" }}{{ .manageAwsAgentAuth }}{{ else }}true{{ end }}
 managePi = {{ $managePi }}
 managePiModels = {{ $managePiModels }}
+piDefaultProvider = {{ get . "piDefaultProvider" | default "" | quote }}
+piDefaultModel = {{ get . "piDefaultModel" | default "" | quote }}
 enableHindsight = {{ $enableHindsight }}
 piGatewayUrl = {{ get . "piGatewayUrl" | default "http://127.0.0.1:45276/v1" | quote }}
 piGatewayKeyCommand = {{ get . "piGatewayKeyCommand" | default "!'/usr/local/opendoor/libexec/od-ai/od-ai-key' local-get" | quote }}

@@ -1,19 +1,20 @@
-# Offline tests
+# Verification
 
-Run `python3 tests/test_dotfiles.py` with Python 3.11+ and chezmoi on PATH (or set `CHEZMOI`). Every destination, HOME, cache, and chezmoi state directory is temporary. No live config is applied. Mac and RDI are profile simulations, not a cross-platform runtime guarantee.
+`./scripts/check` runs three layers:
 
-To exercise the imported Pi extension/helper suites after rendering into an isolated test home:
+1. **Profile/source tests:** temporary Mac/RDI homes, one canonical instruction file, all harness adapter links, editing through aliases in an isolated source copy, same defaults except real OS/path differences, original manifests, opt-ins/opt-outs, preserved machine-local config and credentials, Bash and idempotence.
+2. **Sync safety tests:** temporary local bare repositories; fast-forward updates, dirty-tree refusal, divergent-commit preservation, and explicitly interactive apply. No GitHub access.
+3. **Installed-Pi tests:** whichever `pi` is on PATH (or `PI_BINARY`), offline RPC startup with custom tool selection, skill discovery, and all six imported offline agent/helper suites. Provider keys and absolute credential paths are not inherited. The known no-model/login warning is allowed in the empty test HOME; extension diagnostics are not. No version comparison or downgrade.
+
+Python 3.11+, chezmoi, Bash and Node are required. Runtime tests skip if Pi is absent; CI installs Pi `@latest` on Mac and Linux. Set `CHEZMOI` to choose an absolute chezmoi binary. All test HOME/config/cache/state and destinations are temporary; no live apply, authentication, inference or cloud operation occurs. Discovery is not proof of authenticated model access.
+
+The imported suites cover auth-subagent runtime, RDI runtime, auth helpers, MCP login, MCP policy and RDI controls. They use fake/mock CLIs, not live services.
+
+Before committing:
 
 ```sh
-# Set AGENT to that temporary home's .pi/agent directory, NOT a credential store.
-node --test "$AGENT/extensions/auth-subagents/tests/runtime.test.mjs"
-node --test "$AGENT/extensions/rdi-manager/tests/runtime.test.mjs"
-PYTHONDONTWRITEBYTECODE=1 python3 "$AGENT/extensions/auth-subagents/tests/helpers_test.py" -v
-PYTHONDONTWRITEBYTECODE=1 python3 "$AGENT/agents/mcp-manager/scripts/test_login.py" -v
-PYTHONDONTWRITEBYTECODE=1 python3 "$AGENT/agents/mcp-manager/scripts/test_policy.py" -v
-PYTHONDONTWRITEBYTECODE=1 python3 "$AGENT/agents/rdi-manager/tests/control_test.py" -v
+./scripts/check
+gitleaks dir . --redact --config .gitleaks.toml
 ```
 
-These suites use fake/mock CLIs; they do not verify credentials, cloud permissions, remote lifecycle operations, or actual OAuth flows. No Pi model turn is needed.
-
-Gitleaks uses its default rules plus one path-and-exact-expression exception for a verified code expression in the vendored TypeScript parser bundles. That expression was inspected as code, not a credential. No whole plugin tree is exempted.
+Gitleaks uses default rules plus a narrowly scoped, verified vendored-parser code-expression exception. No whole source/plugin tree is exempted. `VERIFICATION.md` records the historical initial capture, not current runtime requirements.
