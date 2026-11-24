@@ -11,10 +11,16 @@
 | `home/` | Chezmoi entrypoints: harness adapters, common settings, skills and templates |
 | `scripts/` | Explicit setup, validation and synchronization commands; no implicit hooks |
 | `tests/` | Isolated profile, source-integrity and installed-Pi tests |
+| `changes/` | Dated machine-impact notes to review before pulling |
+| `docs/config-boundaries.md` | Current common/split decisions and reasons to reassess them |
 | `imports/` | Historical originals/manifests, not active instruction copies |
 | `optional/hindsight/` | Historical source/configuration, not a service or memory backup |
 
 `.chezmoiroot` selects `home/`. Harness-specific agent definitions remain separate because their APIs differ. Shared policy and identical implementations do not fork by harness or machine. See [import provenance](imports/README.md).
+
+**Centralization means common look, feel, interaction preferences and agent behavior**, not changing system functionality to make machines match. Preserve packages/runtimes, services, PATH/startup order, auth, trust, providers and infrastructure unless a task separately authorizes them. Shell appearance is a candidate for common theme/preferences with shell-specific adapters; full zsh/Bash startup functionality must not be transplanted. Appearance parity has not yet been implemented.
+
+Agents maintaining preferences must keep canonical source/docs/tests and [machine change notes](changes/README.md) current, and reassess earlier splits in the [decision register](docs/config-boundaries.md). A historical difference is not a permanent reason to keep duplication.
 
 ## One instruction file
 
@@ -83,34 +89,38 @@ Keep the checkout available: shared instructions and the shared AWS implementati
 
 Existing machine overrides from incremental adoption are not silently flipped. Credentials, OAuth stores, project trust, gateway-owned catalogs, sessions and memory data remain machine-local.
 
-## Synchronization: what is and is not automatic
+## Synchronization and receiving-machine review
 
-**There is currently no background commit/push/pull service.** Chezmoi is not a bidirectional synchronization daemon. A local edit does not reach the other machine merely because this repository exists.
-
-Because the instruction aliases link directly to a tracked file, no re-import step is needed:
+**No background commit/push/pull service is enabled.** Chezmoi is not a bidirectional sync daemon. Preference-maintenance tasks include updating the canonical source and a dated machine-impact note; publication and deployment are distinct.
 
 ```sh
 # Editing machine, from this checkout:
 $EDITOR shared/AGENTS.md
+# Add and fill a new dated changes/YYYY-MM-DD-topic.md from changes/TEMPLATE.md.
 ./scripts/check
-# Review the diff and run the secret scan before committing.
-git add shared/AGENTS.md
-git commit -m "Update shared agent instructions"
-git push
-
-# Receiving machine, from its checkout:
-./scripts/sync
+python3 scripts/check_change_notes.py --base origin/main
+gitleaks dir . --redact --config .gitleaks.toml
+# Review/stage only the authorized source and note, then commit and push.
 ```
 
-`sync` requires a clean checkout, pulls with **fast-forward only**, then shows the chezmoi diff. Shared linked files update with the checkout. Other configuration changes still require a reviewed apply:
+On the receiving machine:
 
 ```sh
-./scripts/sync --apply
+./scripts/sync                            # fetch + preview only; no checkout change
+./scripts/sync --pull <full-reviewed-sha> # accept exactly the reviewed fetched revision
+# Only if the notes and rendered diff justify an explicit configuration apply:
+./scripts/sync --apply <full-reviewed-sha>
 ```
 
-This uses interactive apply. It never auto-stashes, auto-commits, rebases, force-pushes, or discards divergent edits. If both machines have edits, resolve them explicitly before receiving changes.
+The preview shows incoming commits, paths and machine notes **before fast-forwarding**. Review the origin/affected machines, actual local versus source-only changes, prerequisites, activation timing, centralization decisions, validation limits and rollback. Shared symlink targets can activate immediately on checkout update, before any chezmoi apply; running harnesses may need reload/new sessions.
 
-Background synchronization is a **separate opt-in policy**, not installed by init/apply. Automatic publication should be scoped explicitly (for example shared instructions only), with secret scanning and conflict handling; arbitrary live `.pi`/`.codex` state must never be recursively imported or published.
+A stale/unacknowledged revision, dirty/divergent Git state, in-progress Git operation or missing/invalid notes for impactful incoming changes blocks the update. Accepted updates are **fast-forward only**; rendered configuration is applied only with explicit interactive `--apply`. There is no auto-stash, auto-commit, rebase, force-push or automatic system repair.
+
+**First upgrade from an older checkout:** its existing `sync` script may still pull before previewing. Manually fetch, inspect the incoming notes/diff with Git, and fast-forward only the reviewed SHA. See [the receiving workflow](changes/README.md). Do not assume the new protection is already installed.
+
+CI validates note structure and requires a new dated note for impactful publication ranges when a base revision is available. This enforces record completeness, not semantic compatibility or proof of deployment. Add a machine-application note when material local reconfiguration occurs; historical notes are not a live inventory.
+
+Background synchronization remains a separate opt-in policy. Arbitrary live `.pi`/`.codex` state must never be recursively imported or published.
 
 ## Upgrades
 
@@ -132,7 +142,7 @@ Python 3.11+, Node.js, chezmoi and (for runtime tests) Pi are required:
 gitleaks dir . --redact --config .gitleaks.toml
 ```
 
-`CHEZMOI` can select an absolute chezmoi binary. Tests use temporary HOME/config/cache/state and destinations, including an isolated source copy when testing edits through symlinks. They check shared aliases, common defaults, opt-outs, preserved credential sentinels, original imports, idempotence, Bash behavior, six offline helper/agent suites and installed-Pi RPC startup. No live AWS, MCP, model inference or login is attempted.
+`CHEZMOI` can select an absolute chezmoi binary. Tests use temporary HOME/config/cache/state and destinations, including an isolated source copy when testing edits through symlinks. They check shared aliases, common defaults, opt-outs, preserved credential sentinels, original imports, idempotence, note schemas/publication ranges, pre-pull safety, Bash behavior, six offline helper/agent suites and installed-Pi RPC startup. No live AWS, MCP, model inference or login is attempted.
 
 Authentication is per machine. AWS CLI v2, company roles, MCP authorization, Databricks, od-ai, `gh-read` and optional company tooling remain separate prerequisites. Pi and Codex MCP registrations retain their independently captured URLs until verified; similar names are not evidence of equivalence.
 

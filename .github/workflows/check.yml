@@ -21,9 +21,21 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Validate machine notes for this publication
+        shell: bash
+        env:
+          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$CHANGE_BASE" && ! "$CHANGE_BASE" =~ ^0+$ ]]; then
+            python3 scripts/check_change_notes.py --base "$CHANGE_BASE"
+          else
+            python3 scripts/check_change_notes.py
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
@@ -59,7 +71,7 @@ jobs:
           done
       - name: Install current Pi (no version pin)
         run: npm install --global --ignore-scripts --no-audit --no-fund @earendil-works/pi-coding-agent@latest
-      - name: Profile, sync safety and installed-Pi tests
+      - name: Profile, change-note, pre-pull and installed-Pi tests
         run: ./scripts/check
       - name: Secret scan
         run: gitleaks dir . --redact --config .gitleaks.toml

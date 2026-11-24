@@ -1,19 +1,21 @@
 # Verification
 
-`./scripts/check` runs three layers:
+`./scripts/check` runs four layers:
 
-1. **Profile/source tests:** temporary Mac/RDI homes, one canonical instruction file, all harness adapter links, editing through aliases in an isolated source copy, same defaults except real OS/path differences, original manifests, opt-ins/opt-outs, preserved machine-local config and credentials, Bash and idempotence.
-2. **Sync safety tests:** temporary local bare repositories; fast-forward updates, dirty-tree refusal, divergent-commit preservation, and explicitly interactive apply. No GitHub access.
-3. **Installed-Pi tests:** whichever `pi` is on PATH (or `PI_BINARY`), offline RPC startup with custom tool selection, skill discovery, and all six imported offline agent/helper suites. Provider keys and absolute credential paths are not inherited. The known no-model/login warning is allowed in the empty test HOME; extension diagnostics are not. No version comparison or downgrade.
+1. **Machine notes:** required structure/classifications/dates, origin and receiving/rollback information, and range checks requiring a new note for impactful changes. A fetched Git tree can be checked without checkout; inspecting it must not overwrite local content. Local untracked notes count for pre-commit checks. Historical note edits alone do not cover a new source change.
+2. **Pre-pull safety:** temporary local bare repositories; fetch/preview must leave HEAD and linked preferences unchanged. Only an exact reviewed revision can fast-forward. Stale acknowledgements, missing/invalid notes, dirty trees and divergent commits are rejected. Apply is explicitly interactive. No GitHub access.
+3. **Profile/source tests:** temporary Mac/RDI homes, one canonical instruction file, all harness adapter links, edits through aliases in an isolated source copy, common defaults except real OS/path differences, original manifests, opt-ins/opt-outs, preserved local config/credential sentinels, Bash and idempotence.
+4. **Installed Pi:** whichever `pi` is on PATH (or `PI_BINARY`), offline RPC startup with custom tool selection, skill discovery, and six imported offline agent/helper suites. Provider keys and absolute credential paths are not inherited. Only the known no-model warning is allowed; extension diagnostics fail. No version gate or downgrade.
 
-Python 3.11+, chezmoi, Bash and Node are required. Runtime tests skip if Pi is absent; CI installs Pi `@latest` on Mac and Linux. Set `CHEZMOI` to choose an absolute chezmoi binary. All test HOME/config/cache/state and destinations are temporary; no live apply, authentication, inference or cloud operation occurs. Discovery is not proof of authenticated model access.
+Python 3.11+, chezmoi, Bash and Node are required. Runtime tests skip if Pi is absent; CI installs Pi `@latest` on Mac and Linux. Set `CHEZMOI` to choose a chezmoi binary. Test HOME/config/cache/state and Git repositories/destinations are temporary. No live apply, auth, inference or cloud operation occurs. Model discovery is not proof of access.
 
-The imported suites cover auth-subagent runtime, RDI runtime, auth helpers, MCP login, MCP policy and RDI controls. They use fake/mock CLIs, not live services.
+The real-repo note checker is read-only. CI uses full Git history to validate the push/PR range when a base is available; scheduled/manual runs without a base validate note structure. These minimum checks do not prove semantic safety or deployment status.
 
 Before committing:
 
 ```sh
 ./scripts/check
+python3 scripts/check_change_notes.py --base origin/main
 gitleaks dir . --redact --config .gitleaks.toml
 ```
 

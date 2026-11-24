@@ -99,6 +99,29 @@
 - Use `gh-read` for read-only GitHub API queries. It forces HTTP GET and rejects write-oriented flags.
 - Use raw `gh api` for write operations; request user approval before issuing writes.
 
+## Maintaining Shared User Configuration
+
+- For user-level configuration work, find the dotfiles checkout through the resolved
+  `~/.agents/AGENTS.md` link and read its repository `AGENTS.md` before changing it.
+- Keep common **look, feel, interaction preferences, and agent behavior** in the
+  canonical source: instructions, output style, shell appearance, themes, and
+  equivalent client UX settings. Use small adapters only where behavior really differs.
+- Centralization is not permission to change system functionality, packages,
+  runtimes, services, PATH/startup order, auth, security/trust, provider endpoints,
+  or infrastructure. Those require separate scope; do not change them to force parity.
+- During every config-maintenance task, reassess earlier splits in
+  `docs/config-boundaries.md`. Safely recombine obsolete splits when evidence and
+  tests support it; document why each remaining difference is still necessary.
+- Reconcile managed preference edits into the repo in the same task. Update tests,
+  docs, and a dated machine change note under `changes/` before publishing. Record
+  what actually changed on which machine, receiving-machine risks/prerequisites,
+  activation, validation and rollback; source changes are not proof of deployment.
+- Review incoming machine notes **before pulling**: linked shared files can activate
+  on checkout update. Use the repo sync preview and acknowledge the exact reviewed
+  revision; do not silently overwrite local differences or apply functional fixes.
+- Keep commits scoped, publish when authorized, and report unpublished/unapplied
+  changes or blocked verification. Never import secrets, runtime state or raw logs.
+
 ## Python Testing Subagents
 
 - For Python changes requiring test work, use the installed `python-testing-agents`
