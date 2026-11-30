@@ -40,6 +40,15 @@ All four home paths resolve to the same file. The aliases are independent of ful
 
 Edits immediately change the file seen by every local harness. Already-running sessions may cache instructions: reload Pi or start a new harness session. Historical instruction originals in `imports/` are provenance only.
 
+Authentication links and required actions default to the active private conversation;
+auth subagents relay them through the parent. Slack delivery, reconnection for
+delivery, and reply polling require an explicit request for that auth attempt.
+The common preference lives in `shared/AGENTS.md`; AWS/Databricks definitions retain
+their service-specific login and verification steps. Existing Pi auth handles keep
+their saved prompts: finish any pending login with its current owner, then use a
+new Pi parent session for future attempts. Start a new Codex session to reload
+agent definitions. This preference does not add a separate notification service.
+
 ## First adoption
 
 Install [chezmoi](https://www.chezmoi.io/install/) and the desired harnesses separately. Clone this private repo using existing GitHub access, then:

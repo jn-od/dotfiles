@@ -1,6 +1,6 @@
 # Common preferences and necessary splits
 
-Last reviewed: **2026-11-24**. Review this register during every configuration-maintenance task. It records reasons to reconsider, not permanent exceptions.
+Last reviewed: **2026-11-30**. Review this register during every configuration-maintenance task. It records reasons to reconsider, not permanent exceptions.
 
 ## Boundary
 
@@ -15,6 +15,7 @@ Do not broaden cosmetic centralization into package/runtime installation, servic
 | User-level agent policy | `shared/AGENTS.md`, reached by all three harness adapters | Required filenames/locations differ; policy content does not | Add a link for another supported harness, not another policy copy |
 | Shell appearance | **Not yet consolidated** across Mac zsh and RDI Bash | Shell syntax and terminal capabilities can differ; complete startup files also contain functional setup | Inspect actual prompt/theme/color preferences; share appearance data or equivalent presentation fragments where verified. Do not transplant whole startup files |
 | Client interaction preferences | Shared policy plus native Pi/Codex settings templates | Client schemas and available UX features differ | Test semantic equivalence on current clients; centralize common values when supported, rather than copying similarly named keys blindly |
+| Authentication request delivery | `shared/AGENTS.md`, read by AWS/Databricks agent definitions | One private-conversation default across clients; AWS device approval and Databricks callback handling remain service-specific | Change the common channel preference once; preserve real callback/delegation differences and existing pending login ownership |
 | AWS helper and role reference | `shared/aws-agent-auth.py`, `shared/aws-roles.md` | Already deduplicated content was verified identical; harness dispatch APIs still differ | Share additional identical implementation only with evidence. Changing auth flow/permissions remains separately scoped, not a style cleanup |
 | Agent definitions and skills | Harness adapters under `home/` | Pi/Codex delegation APIs, CLI flags and capabilities differ | Recheck current APIs during related maintenance; extract genuinely common logic without weakening safeguards or inventing unsupported tools |
 | MCP registrations | Captured independently for each client | Similar server names do not prove equivalent URLs, authorization audience or behavior | Only merge after an explicitly scoped verification establishes equivalence; do not change endpoints just to reduce files |

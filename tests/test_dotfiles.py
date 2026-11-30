@@ -117,11 +117,16 @@ class DotfilesTest(unittest.TestCase):
         machine = Machine(self.base / 'full-codex-import', 'rdi', {'manageCodexConfig': True})
         machine.apply()
         manifest = json.loads((ROOT / 'imports/codex-config/backup-manifest.json').read_text())
+        originals = {
+            '.codex/agents/aws-auth.toml': 'aws-auth.toml',
+            '.codex/agents/databricks-auth.toml': 'databricks-auth.toml',
+        }
         verified = 0
         for entry in manifest['files']:
             if entry['path'] in ['.codex/config.toml', '.codex/rules/default.rules', '.codex/AGENTS.md']:
                 continue
-            target = machine.home / entry['path']
+            target = (ROOT / 'imports/codex-config/original' / originals[entry['path']]
+                      if entry['path'] in originals else machine.home / entry['path'])
             self.assertEqual(hashlib.sha256(target.read_bytes()).hexdigest(), entry['sha256'], entry['path'])
             verified += 1
         self.assertEqual(verified, 568)
@@ -148,6 +153,7 @@ class DotfilesTest(unittest.TestCase):
                 continue
             originals = {
                 '.pi/agent/AGENTS.md': 'AGENTS.md',
+                '.pi/agent/agents/aws-auth.md': 'aws-auth.md',
                 '.pi/agent/extensions/auth-subagents/README.md': 'auth-subagents-README.md',
             }
             target = (ROOT / 'imports/pi-mac/original' / originals[entry['path']]
@@ -184,6 +190,34 @@ class DotfilesTest(unittest.TestCase):
         mac, rdi = (self.machines[p] for p in ['mac', 'rdi'])
         differences = {k for k in mac.data if mac.data[k] != rdi.data[k]}
         self.assertEqual(differences, {'profile', 'codeRoot', 'manageBash', 'hindsightPluginPath'})
+
+    def test_installed_auth_agents_use_shared_delivery_policy(self):
+        installed = self.machines['rdi'].home
+        policy = (installed / '.agents/AGENTS.md').read_text()
+        _, heading, remainder = policy.partition('## Authentication requests\n')
+        self.assertTrue(heading)
+        delivery = ' '.join(remainder.split('\n## ', 1)[0].split()).lower()
+        self.assertIn('active private conversation by default', delivery)
+        self.assertRegex(delivery, r'slack[^.]*only when explicitly requested for that authentication attempt')
+        self.assertIn('do not reconnect slack for auth delivery or poll slack for auth replies '
+                      'unless slack was explicitly requested for that attempt', delivery)
+        for name in ('.codex/agents/aws-auth.toml', '.codex/agents/databricks-auth.toml',
+                     '.pi/agent/agents/aws-auth.md'):
+            with self.subTest(agent=name):
+                instructions = (installed / name).read_text()
+                if name.endswith('.toml'):
+                    instructions = tomllib.loads(instructions)['developer_instructions']
+                self.assertIn('**Authentication requests** policy in ~/.agents/AGENTS.md', instructions)
+                self.assertNotIn('slack', instructions.lower())
+
+    def test_pi_aws_returns_pending_approval_to_parent(self):
+        definition = self.machines['rdi'].home / '.pi/agent/agents/aws-auth.md'
+        handoff = definition.read_text().partition('## Pending ownership and return contract\n\n')[2]
+        pending = handoff.split('\n\n', 1)[0]
+        self.assertRegex(pending, r'end this turn[^.]*authentication_required report')
+        for field in ('request_id', 'authorization_url', 'user_code'):
+            self.assertIn(field, pending)
+        self.assertIn('resume the same auth_subagent handle', pending)
 
     def test_editing_any_alias_updates_one_tracked_file(self):
         source = self.base / 'isolated-source'

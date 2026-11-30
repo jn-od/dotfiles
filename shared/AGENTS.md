@@ -93,6 +93,17 @@
   - let me check
   - i will see if
 
+## Authentication requests
+
+- Deliver authentication links and required user actions in the active private
+  conversation by default. Subagents relay them through the parent. The parent
+  presents the action request before waiting for approval. No separate approval
+  is needed to use this conversation.
+- Use Slack or another delivery channel only when explicitly requested for that
+  authentication attempt. Earlier self-DM preferences are not standing authorization.
+- Do not reconnect Slack for auth delivery or poll Slack for auth replies unless
+  Slack was explicitly requested for that attempt.
+
 ## GitHub CLI workflow
 
 - Use `gh` for normal GitHub CLI operations.
