@@ -7,4 +7,5 @@ python3 scripts/check_change_notes.py
 python3 tests/test_change_notes.py
 python3 tests/test_sync.py
 python3 tests/test_dotfiles.py
+sh tests/test_rdi_shell.sh
 python3 tests/test_pi_runtime.py

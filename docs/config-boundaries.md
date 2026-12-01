@@ -1,6 +1,6 @@
 # Common preferences and necessary splits
 
-Last reviewed: **2026-11-30**. Review this register during every configuration-maintenance task. It records reasons to reconsider, not permanent exceptions.
+Last reviewed: **2026-12-01**. Review this register during every configuration-maintenance task. It records reasons to reconsider, not permanent exceptions.
 
 ## Boundary
 
@@ -17,6 +17,7 @@ Do not broaden cosmetic centralization into package/runtime installation, servic
 | Client interaction preferences | Shared policy plus native Pi/Codex settings templates | Client schemas and available UX features differ | Test semantic equivalence on current clients; centralize common values when supported, rather than copying similarly named keys blindly |
 | Authentication request delivery | `shared/AGENTS.md`, read by AWS/Databricks agent definitions | One private-conversation default across clients; AWS device approval and Databricks callback handling remain service-specific | Change the common channel preference once; preserve real callback/delegation differences and existing pending login ownership |
 | AWS helper and role reference | `shared/aws-agent-auth.py`, `shared/aws-roles.md` | Already deduplicated content was verified identical; harness dispatch APIs still differ | Share additional identical implementation only with evidence. Changing auth flow/permissions remains separately scoped, not a style cleanup |
+| RDI terminal shortcuts | `shared/rdi-shell.sh`, tested in Bash and zsh; manual startup opt-in | This task separately authorizes RDI alias/auth cleanup. Existing SSO CLI, credentials, legacy-tool routing and actual checkout path remain machine-owned; no whole-startup transplant | Reuse the tested fragment where the current SSO CLI is independently installed. Do not install tools or copy credentials to force parity |
 | Agent definitions and skills | Harness adapters under `home/` | Pi/Codex delegation APIs, CLI flags and capabilities differ | Recheck current APIs during related maintenance; extract genuinely common logic without weakening safeguards or inventing unsupported tools |
 | MCP registrations | Captured independently for each client | Similar server names do not prove equivalent URLs, authorization audience or behavior | Only merge after an explicitly scoped verification establishes equivalence; do not change endpoints just to reduce files |
 | Provider/auth state, live model catalogs and project trust | Machine/provider-owned; excluded or opt-in | Different accounts, runtime owners and grants; not presentation preferences | Reconsider only under a separately authorized functional task, not routine centralization |

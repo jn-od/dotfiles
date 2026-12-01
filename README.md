@@ -8,6 +8,7 @@
 | --- | --- |
 | `shared/AGENTS.md` | **One user-level instruction file for every harness** |
 | `shared/aws-agent-auth.py`, `shared/aws-roles.md` | Identical AWS implementation/reference shared by Pi and Codex |
+| `shared/rdi-shell.sh` | Explicitly sourced Bash/zsh RDI shortcuts; no startup authentication |
 | `home/` | Chezmoi entrypoints: harness adapters, common settings, skills and templates |
 | `scripts/` | Explicit setup, validation and synchronization commands; no implicit hooks |
 | `tests/` | Isolated profile, source-integrity and installed-Pi tests |
@@ -48,6 +49,38 @@ their service-specific login and verification steps. Existing Pi auth handles ke
 their saved prompts: finish any pending login with its current owner, then use a
 new Pi parent session for future attempts. Start a new Codex session to reload
 agent definitions. This preference does not add a separate notification service.
+
+## RDI terminal shortcuts (explicit opt-in)
+
+For an existing installation of the **SSO-based company RDI CLI**, source
+`shared/rdi-shell.sh` from your own Bash/zsh startup file using the actual checkout
+path. This is a small manual adapter, not management of your whole shell startup:
+
+```sh
+# This Mac's checkout; use the receiving machine's real path.
+[ ! -r "$HOME/src/dotfiles/shared/rdi-shell.sh" ] || . "$HOME/src/dotfiles/shared/rdi-shell.sh"
+```
+
+- `rdid [index|instance-id]`: print the selected ID; default index is still `0`.
+- `rdis [index|instance-id]`: start the selected instance.
+- `rdir [index|instance-id]`: reboot the selected instance.
+
+Indexes follow `rdi list` order and can change. **Use an explicit instance ID for
+a stable target.** Invalid/extra arguments and failed listings stop before a
+mutation. Profile/role default to `rdi-dev` / `ps-eng-opendoor`; explicit
+`RDI_AWS_PROFILE` / `RDI_AWS_ROLE` overrides are supported. Commands set an explicit
+`AWS_CONFIG_FILE` (existing override or `~/.aws/config`) without changing the
+parent shell's environment. The RDI CLI still owns normal terminal SSO renewal;
+the fragment adds no legacy login, forced logout, credential export or startup
+network call. Agent authentication remains delegated through the auth skill.
+
+If the CLI warns about old same-name static credentials, inspect only that
+profile and its legacy writer. Do not delete the entire credentials file or
+redirect unrelated profiles. Credentials and legacy-tool settings stay
+machine-local, never in this repository. See the dated change notes for actual
+machine application; sourcing this shared fragment makes later source edits
+active in new shells, without chezmoi apply. Existing terminals must source the
+fragment again or start a new shell.
 
 ## First adoption
 
