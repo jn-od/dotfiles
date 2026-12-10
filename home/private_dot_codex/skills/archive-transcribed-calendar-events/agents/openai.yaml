@@ -1,0 +1,4 @@
+interface:
+  display_name: "Archive Transcribed Calendar Events"
+  short_description: "Privately archive meeting transcripts and recordings"
+  default_prompt: "Use $archive-transcribed-calendar-events to archive eligible meetings from my last 30 days."
